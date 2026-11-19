@@ -10,4 +10,6 @@ import org.springframework.stereotype.Repository;
 public interface ProdutoRepository extends JpaRepository<ProdutoEntity, Long> {
 
     Page<ProdutoEntity> findByAtivo(boolean ativo, Pageable pageable);
+
+    boolean existsByCategoriaId(Long categoriaId);
 }
