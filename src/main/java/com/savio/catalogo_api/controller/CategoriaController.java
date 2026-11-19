@@ -43,4 +43,14 @@ public class CategoriaController {
         return ResponseEntity.created(location).body(criado);
     }
 
+    @PutMapping("/{id}")
+    public CategoriaResponse atualizar(@PathVariable long id, @Valid @RequestBody CategoriaRequest request) {
+        return categoriaService.atualizar(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deletar(@PathVariable long id) {
+        categoriaService.deletar(id);
+    }
+
 }
