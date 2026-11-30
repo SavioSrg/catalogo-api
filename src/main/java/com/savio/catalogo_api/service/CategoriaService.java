@@ -26,10 +26,7 @@ public class CategoriaService {
     }
 
     public CategoriaResponse buscarPorId(long id) {
-        CategoriaEntity categoriaEntity = categoriaRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Categoria não encontrada: id " + id));
-
-        return CategoriaResponse.from(categoriaEntity);
+        return CategoriaResponse.from(buscarEntidade(id));
     }
 
     public Page<CategoriaResponse> listar(Pageable pageable) {
@@ -49,8 +46,7 @@ public class CategoriaService {
 
     @Transactional
     public CategoriaResponse atualizar(long id, CategoriaRequest request) {
-        CategoriaEntity categoriaEntity = categoriaRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Categoria não encontrada."));
+        CategoriaEntity categoriaEntity = buscarEntidade(id);
 
         if (categoriaRepository.existsByNomeAndIdNot(request.nome(), id)) {
             throw new ConflictException("Já existe outra categoria com o nome informado: " + request.nome());
@@ -61,15 +57,19 @@ public class CategoriaService {
     }
 
     @Transactional
-    public void deletar(long id) {
-        CategoriaEntity categoriaEntity = categoriaRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Categoria não encontrada."));
+    public void remover(long id) {
+        CategoriaEntity categoriaEntity = buscarEntidade(id);
 
         if (produtoRepository.existsByCategoriaId(id)) {
-            throw new ConflictException("Não é possivel remover categoria que possui produtos vinculados");
+            throw new ConflictException("Não é possível remover categoria que possui produtos vinculados");
         }
 
         categoriaRepository.delete(categoriaEntity);
+    }
+
+    public CategoriaEntity buscarEntidade(long id) {
+        return categoriaRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Categoria não encontrada: id " + id));
     }
 
 }

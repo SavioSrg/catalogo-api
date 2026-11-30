@@ -6,6 +6,7 @@ import com.savio.catalogo_api.service.CategoriaService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PagedModel;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -49,8 +50,9 @@ public class CategoriaController {
     }
 
     @DeleteMapping("/{id}")
-    public void deletar(@PathVariable long id) {
-        categoriaService.deletar(id);
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void remover(@PathVariable long id) {
+        categoriaService.remover(id);
     }
 
 }
