@@ -35,7 +35,7 @@ Pré-requisitos: JDK 21 e Docker.
 
 ## Documentos
 - `docs/seed.sql` e `docs/consultas.sql`: dados de exemplo e consultas.
-- `docs/<arquivo-do-insomnia>.json`: coleção do Insomnia com as requisições.
+- `docs/insomnia.yaml`: coleção do Insomnia com as requisições.
 
 ## Próximos passos
 Relacionamento entre Produto e Categoria na JPA, tratamento global de erros, testes automatizados, Spring Security + JWT.

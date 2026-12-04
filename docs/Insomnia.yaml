@@ -1,0 +1,414 @@
+type: spec.insomnia.rest/5.0
+schema_version: "5.1"
+name: catalogo-api
+meta:
+  id: wrk_cdd0d2c6233c4f6eb8bc3c0c97735ffc
+  created: 1793299715395
+  modified: 1793299715395
+  description: ""
+collection:
+  - name: Produtos
+    meta:
+      id: fld_f8e9482ec14c47c6bf8236b2440f9f26
+      created: 1793299745130
+      modified: 1793299818194
+      sortKey: -1793299745130
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/produtos"
+        name: 01 Listar produtos
+        meta:
+          id: req_c4f8c170f29e4d9f9efbbe22d1e8bd58
+          created: 1793299823415
+          modified: 1793900562286
+          isPrivate: false
+          description: "Esperado: 200 com itens + metadados de página"
+          sortKey: -1793299823415
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/produtos/1"
+        name: 06 Buscar por id
+        meta:
+          id: req_b0be7c4e36d047008b9439d3456f5e5d
+          created: 1793300071186
+          modified: 1793905124471
+          isPrivate: false
+          description: "Esperado: 200, todos os campos, id correto, criadoEm"
+          sortKey: -1793901102478
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/produtos/1"
+        name: 09 Atualizar
+        meta:
+          id: req_520b2083390940e7bcdb1f1132789124
+          created: 1793707961559
+          modified: 1793905135439
+          isPrivate: false
+          description: "Esperado: 200 e 'update' no console (show-sql). Depois, GET
+            /produtos/1 deve mostrar os valores novos."
+          sortKey: -1793901312326
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            "nome": "Nome Novo",
+            "sku": "SKU-NOVO-001",
+            	"descricao": "editado",
+            	"preco": 10.5,
+            	"categoriaId": 1
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/produtos"
+        name: 02 Paginação (size=2)
+        meta:
+          id: req_cd6c50ecfcb047058af7e2e1909fa50c
+          created: 1793900588249
+          modified: 1793900650859
+          isPrivate: false
+          description: "Esperado: 200 com 2 itens"
+          sortKey: -1793900588249
+        method: GET
+        parameters:
+          - name: page
+            value: "0"
+            description: ""
+            disabled: false
+          - name: size
+            value: "2"
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/produtos?sort=preco,desc"
+        name: 03 Ordenar por preço desc
+        meta:
+          id: req_fa7733d288d64c9faf0329a3532db91a
+          created: 1793900681613
+          modified: 1793900968437
+          isPrivate: false
+          description: "Esperado: 200, preço decrescente"
+          sortKey: -1793900681613
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/produtos"
+        name: 04 Filtrar ativo=true
+        meta:
+          id: req_b504514ffe6e4a23844e175bf46b26db
+          created: 1793900979955
+          modified: 1793901051300
+          isPrivate: false
+          description: "Esperado: 200, só ativos"
+          sortKey: -1793900979955
+        method: GET
+        parameters:
+          - name: ativo
+            value: "true"
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/produtos/1"
+        name: 05 Filtrar ativo=false
+        meta:
+          id: req_b43c31d5379d4a5f974623fb0a378123
+          created: 1793901102378
+          modified: 1793901184527
+          isPrivate: false
+          description: "Esperado: 200, só inativos"
+          sortKey: -1793901102378
+        method: GET
+        parameters:
+          - name: ativo
+            value: "false"
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/produtos/9999"
+        name: 07 Buscar inexistente
+        meta:
+          id: req_28bad3bddaa14f5bab39299a1bfd21db
+          created: 1793901217464
+          modified: 1793901249793
+          isPrivate: false
+          description: "Esperado: 404"
+          sortKey: -1793901217464
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/produtos"
+        name: 08 Criar válido
+        meta:
+          id: req_67dae2f2cd564bc6b889b277c666148e
+          created: 1793901312226
+          modified: 1795036364818
+          isPrivate: false
+          description: "Esperado: 201, header Location, ativo=true, criadoEm preenchido.
+            Troque o sku a cada nova execução."
+          sortKey: -1793901312226
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "nome": "Teclado Teste",
+              "sku": "SKU-TESTE-001",
+              "descricao": "teste",
+              "preco": 99.9,
+              "categoriaId": 1
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/produtos/9999"
+        name: 10 Atualizar inexistente
+        meta:
+          id: req_7728256d968e467abde8ec167eafeb1e
+          created: 1793905179501
+          modified: 1793905323508
+          isPrivate: false
+          description: "Esperado: 404"
+          sortKey: -1793905179501
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            "nome": "Nome Novo",
+            "sku": "SKU-NOVO-001",
+            	"descricao": "editado",
+            	"preco": 10.5,
+            	"categoriaId": 1
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/produtos/1"
+        name: 11 Remover
+        meta:
+          id: req_ad8817559db640e387067968ba733044
+          created: 1793905357136
+          modified: 1793905441938
+          isPrivate: false
+          description: "Esperado: 204. Depois, GET /produtos/1 deve mostrar ativo=false.
+            Repetir: 204 de novo."
+          sortKey: -1793905179601
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/produtos/9999"
+        name: 12 Remover inexistente
+        meta:
+          id: req_014548e249054cccb552e513b79f55bc
+          created: 1793905605039
+          modified: 1793905640963
+          isPrivate: false
+          description: "Esperado: 404"
+          sortKey: -1793905605039
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Categoria
+    meta:
+      id: fld_a944910d63bd47279e57c89974b0da69
+      created: 1794261044191
+      modified: 1794261048761
+      sortKey: -1793299745230
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/categorias"
+        name: 01 Listar categorias
+        meta:
+          id: req_75b32043040b4059ac22fbe9ba1a89be
+          created: 1794261052487
+          modified: 1796423162962
+          isPrivate: false
+          description: ""
+          sortKey: -1794261052487
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/categorias"
+        name: 02 Criar categorias
+        meta:
+          id: req_08a12d919dbd45b7a42bb7bee6e78909
+          created: 1795036111010
+          modified: 1796423429883
+          isPrivate: false
+          description: ""
+          sortKey: -1795036111010
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"nome": "Automotivo"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/categorias/8"
+        name: 03 Atualizar categorias
+        meta:
+          id: req_6f62bf5ab6614e5daba441921f04cd33
+          created: 1795124312936
+          modified: 1796423438401
+          isPrivate: false
+          description: ""
+          sortKey: -1795124312936
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"nome": "Automotivos"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/categorias/5"
+        name: 04 Remover categorias
+        meta:
+          id: req_981129342b5447009a1f638b9fa89fcd
+          created: 1795124583360
+          modified: 1796423448620
+          isPrivate: false
+          description: ""
+          sortKey: -1795124583360
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_d786eee8b7b975d5821c7eab657d409456bd87f2
+    created: 1793299715397
+    modified: 1793299715397
+environments:
+  name: Base Environment
+  meta:
+    id: env_d786eee8b7b975d5821c7eab657d409456bd87f2
+    created: 1793299715396
+    modified: 1793300030285
+    isPrivate: false
+  data:
+    base_url: http://localhost:8081
+spec:
+  contents:
+    base_url: http://localhost:8081
+  meta:
+    id: spc_1fbf2e29e882444b8df8216ed577a2e2
+    created: 1793299806524
+    modified: 1793383580659
