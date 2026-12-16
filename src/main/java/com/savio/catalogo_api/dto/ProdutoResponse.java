@@ -24,7 +24,7 @@ public record ProdutoResponse(
                 entity.getDescricao(),
                 entity.getPreco(),
                 entity.isAtivo(),
-                entity.getCategoriaId(),
+                entity.getCategoria().getId(),
                 entity.getCriadoEm()
         );
     }

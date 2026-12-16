@@ -1,5 +1,6 @@
 package com.savio.catalogo_api.dto;
 
+import com.savio.catalogo_api.entity.CategoriaEntity;
 import com.savio.catalogo_api.entity.ProdutoEntity;
 import jakarta.validation.constraints.*;
 
@@ -10,17 +11,17 @@ public record ProdutoRequest(
         @NotBlank @Size(max = 50) String sku,
         @Size(max = 180) String descricao,
         @NotNull @PositiveOrZero @Digits(integer = 8, fraction = 2) BigDecimal preco,
-        @Positive long categoriaId
+        @NotNull @Positive Long categoriaId
 ) {
 
-    public ProdutoEntity toEntity() {
+    public ProdutoEntity toEntity(CategoriaEntity categoria) {
         ProdutoEntity produto = new ProdutoEntity();
         produto.setNome(this.nome);
         produto.setSku(this.sku);
         produto.setDescricao(this.descricao);
         produto.setPreco(this.preco);
         produto.setAtivo(true);
-        produto.setCategoriaId(this.categoriaId);
+        produto.setCategoria(categoria);
 
         return produto;
     }
