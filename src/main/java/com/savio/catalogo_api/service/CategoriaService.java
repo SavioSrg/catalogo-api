@@ -67,7 +67,7 @@ public class CategoriaService {
         categoriaRepository.delete(categoriaEntity);
     }
 
-    public CategoriaEntity buscarEntidade(long id) {
+    private CategoriaEntity buscarEntidade(long id) {
         return categoriaRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Categoria não encontrada: id " + id));
     }

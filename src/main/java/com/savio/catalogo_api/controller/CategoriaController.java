@@ -24,7 +24,7 @@ public class CategoriaController {
     }
 
     @GetMapping("/{id}")
-    public CategoriaResponse buscarCategoria(@PathVariable long id) {
+    public CategoriaResponse buscarPorId(@PathVariable long id) {
         return categoriaService.buscarPorId(id);
     }
 
