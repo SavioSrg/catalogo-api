@@ -13,6 +13,7 @@ public record ProdutoResponse(
         BigDecimal preco,
         boolean ativo,
         long categoriaId,
+        String categoriaNome,
         LocalDateTime criadoEm
 ) {
 
@@ -25,6 +26,7 @@ public record ProdutoResponse(
                 entity.getPreco(),
                 entity.isAtivo(),
                 entity.getCategoria().getId(),
+                entity.getCategoria().getNome(),
                 entity.getCriadoEm()
         );
     }
