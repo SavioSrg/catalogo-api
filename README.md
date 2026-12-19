@@ -38,4 +38,4 @@ Pré-requisitos: JDK 21 e Docker.
 - `docs/insomnia.yaml`: coleção do Insomnia com as requisições.
 
 ## Próximos passos
-Relacionamento entre Produto e Categoria na JPA, tratamento global de erros, testes automatizados, Spring Security + JWT.
+Tratamento global de erros, testes automatizados, Spring Security + JWT.

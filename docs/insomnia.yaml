@@ -151,7 +151,7 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: "{{ _.base_url }}/produtos/1"
+      - url: "{{ _.base_url }}/produtos"
         name: 05 Filtrar ativo=false
         meta:
           id: req_b43c31d5379d4a5f974623fb0a378123
