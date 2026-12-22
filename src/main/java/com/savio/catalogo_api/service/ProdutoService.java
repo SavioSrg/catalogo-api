@@ -41,7 +41,7 @@ public class ProdutoService {
         CategoriaEntity categoria = buscarCategoria(request.categoriaId());
 
         if (produtoRepository.existsBySku(request.sku())){
-            throw new ConflictException("á existe um produto com o SKU: " + request.sku());
+            throw new ConflictException("Já existe um produto com o SKU: " + request.sku());
         }
 
         ProdutoEntity salvo = produtoRepository.save(request.toEntity(categoria));
