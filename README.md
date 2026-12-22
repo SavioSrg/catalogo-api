@@ -17,6 +17,8 @@ Pré-requisitos: JDK 21 e Docker.
 | POST | /produtos | Cria | 201 + Location | 400 |
 | PUT | /produtos/{id} | Atualiza | 200 | 400, 404 |
 | DELETE | /produtos/{id} | Desativa (soft delete) | 204 | 404 |
+| POST | /produtos | Cria | 201 + Location | 400, 409 (SKU repetido) |
+| PUT | /produtos/{id} | Atualiza | 200 | 400, 404, 409 (SKU de outro produto) |
 
 ### Categorias
 | Método | Rota | Descrição | Sucesso | Erros |
@@ -30,12 +32,16 @@ Pré-requisitos: JDK 21 e Docker.
 ## Decisões
 - DTOs em `record`; a entidade não é exposta na API.
 - Produto tem exclusão lógica (`ativo = false`); Categoria tem exclusão física, bloqueada com 409 enquanto houver produtos vinculados.
-- Erros: 404 para recurso inexistente, 409 para conflito (nome repetido, categoria com produtos), 400 para validação (Bean Validation).
-- Schema versionado com Flyway; `ddl-auto=validate`.
+- Erros: 404 para recurso inexistente, 409 para conflito (nome ou SKU repetido, categoria com produtos), 400 para validação (Bean Validation).
+- SKU único: checagem prévia (`existsBySku` no POST, `existsBySkuAndIdNot` no PUT) devolve 409 com mensagem; a constraint `UNIQUE` do banco é a garantia final. Duas requisições simultâneas com o mesmo SKU ainda podem terminar em 500, até o tratamento global de erros.
+- A listagem de produtos carrega a categoria com `@EntityGraph` para evitar o N+1 (medido no log com o seed: de 4 consultas para 1).
+
+## Verificação
+Casos testados manualmente no Insomnia: POST com SKU novo (201) e repetido (409); PUT com o próprio SKU (200) e com o SKU de outro produto (409). Testes automatizados ainda não existem (próximo marco).
 
 ## Documentos
 - `docs/seed.sql` e `docs/consultas.sql`: dados de exemplo e consultas.
-- `docs/insomnia.yaml`: coleção do Insomnia com as requisições.
+- `docs/insomnia-v5.yaml`: coleção do Insomnia com as requisições.
 
 ## Próximos passos
 Tratamento global de erros, testes automatizados, Spring Security + JWT.
