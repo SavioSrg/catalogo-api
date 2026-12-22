@@ -15,6 +15,7 @@ public class GlobalExceptionHandler {
         return problema;
     }
 
+    @ExceptionHandler(ConflictException.class)
     public ProblemDetail tratarConflito(ConflictException ex) {
         ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
         problema.setTitle("Conflito");
