@@ -18,11 +18,13 @@ public class ProdutoEntity {
     private String descricao;
     private BigDecimal preco;
     private boolean ativo;
-    private long categoriaId;
 
     @Column(name = "criado_em", updatable = false)
     private LocalDateTime criadoEm;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "categoria_id", nullable = false)
+    private CategoriaEntity categoria;
 
     @PrePersist
     public void prePersist() {
@@ -80,12 +82,12 @@ public class ProdutoEntity {
         this.ativo = ativo;
     }
 
-    public long getCategoriaId() {
-        return categoriaId;
+    public CategoriaEntity getCategoria() {
+        return categoria;
     }
 
-    public void setCategoriaId(long categoriaId) {
-        this.categoriaId = categoriaId;
+    public void setCategoria(CategoriaEntity categoria) {
+        this.categoria = categoria;
     }
 
     public LocalDateTime getCriadoEm() {

@@ -56,7 +56,7 @@ collection:
         meta:
           id: req_520b2083390940e7bcdb1f1132789124
           created: 1793707961559
-          modified: 1793905135439
+          modified: 1797959334282
           isPrivate: false
           description: "Esperado: 200 e 'update' no console (show-sql). Depois, GET
             /produtos/1 deve mostrar os valores novos."
@@ -151,12 +151,12 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: "{{ _.base_url }}/produtos/1"
+      - url: "{{ _.base_url }}/produtos"
         name: 05 Filtrar ativo=false
         meta:
           id: req_b43c31d5379d4a5f974623fb0a378123
           created: 1793901102378
-          modified: 1793901184527
+          modified: 1797534660612
           isPrivate: false
           description: "Esperado: 200, só inativos"
           sortKey: -1793901102378
@@ -197,7 +197,7 @@ collection:
         meta:
           id: req_67dae2f2cd564bc6b889b277c666148e
           created: 1793901312226
-          modified: 1795036364818
+          modified: 1797958504535
           isPrivate: false
           description: "Esperado: 201, header Location, ativo=true, criadoEm preenchido.
             Troque o sku a cada nova execução."
@@ -207,11 +207,11 @@ collection:
           mimeType: application/json
           text: |-
             {
-              "nome": "Teclado Teste",
-              "sku": "SKU-TESTE-001",
-              "descricao": "teste",
-              "preco": 99.9,
-              "categoriaId": 1
+              "nome": "Teste B11.2",
+              "sku": "SKU-TESTE-b11",
+              "descricao": "teste1",
+              "preco": 99.98,
+              "categoriaId": 2
             }
         headers:
           - name: Content-Type
@@ -255,12 +255,12 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: "{{ _.base_url }}/produtos/1"
+      - url: "{{ _.base_url }}/produtos/25"
         name: 11 Remover
         meta:
           id: req_ad8817559db640e387067968ba733044
           created: 1793905357136
-          modified: 1793905441938
+          modified: 1797020328520
           isPrivate: false
           description: "Esperado: 204. Depois, GET /produtos/1 deve mostrar ativo=false.
             Repetir: 204 de novo."
@@ -284,6 +284,70 @@ collection:
           description: "Esperado: 404"
           sortKey: -1793905605039
         method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/produtos/1"
+        name: 13 Atualizar (SKU existente)
+        meta:
+          id: req_fb3748b3250746e694761d1868288510
+          created: 1797959367856
+          modified: 1797959662992
+          isPrivate: false
+          description: "Esperado: 200 e 'update' no console (show-sql). Depois, GET
+            /produtos/1 deve mostrar os valores novos."
+          sortKey: -1793901312276
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            "nome": "Nome Novo",
+            "sku": "SKU-TESTE-001",
+            	"descricao": "editado",
+            	"preco": 10.5,
+            	"categoriaId": 1
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/produtos"
+        name: 14 Criar (SKU existente)
+        meta:
+          id: req_c29297ed3d1d44ce8f5ebe08bb49fcac
+          created: 1797959699633
+          modified: 1797959757433
+          isPrivate: false
+          description: "Esperado: 201, header Location, ativo=true, criadoEm preenchido.
+            Troque o sku a cada nova execução."
+          sortKey: -1793901312251
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "nome": "Teste B11.2",
+              "sku": "SKU-TESTE-b11",
+              "descricao": "teste1",
+              "preco": 99.98,
+              "categoriaId": 2
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -323,7 +387,7 @@ collection:
         meta:
           id: req_08a12d919dbd45b7a42bb7bee6e78909
           created: 1795036111010
-          modified: 1796423429883
+          modified: 1796858111710
           isPrivate: false
           description: ""
           sortKey: -1795036111010
@@ -332,7 +396,7 @@ collection:
           mimeType: application/json
           text: |-
             {
-            	"nome": "Automotivo"
+            	"nome": "Teste409"
             }
         headers:
           - name: Content-Type
@@ -345,12 +409,12 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: "{{ _.base_url }}/categorias/8"
+      - url: "{{ _.base_url }}/categorias/7"
         name: 03 Atualizar categorias
         meta:
           id: req_6f62bf5ab6614e5daba441921f04cd33
           created: 1795124312936
-          modified: 1796423438401
+          modified: 1796858244875
           isPrivate: false
           description: ""
           sortKey: -1795124312936
@@ -359,7 +423,7 @@ collection:
           mimeType: application/json
           text: |-
             {
-            	"nome": "Automotivos"
+            	"nome": "Papelaria"
             }
         headers:
           - name: Content-Type
@@ -372,12 +436,12 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: "{{ _.base_url }}/categorias/5"
+      - url: "{{ _.base_url }}/categorias/7"
         name: 04 Remover categorias
         meta:
           id: req_981129342b5447009a1f638b9fa89fcd
           created: 1795124583360
-          modified: 1796423448620
+          modified: 1796858359297
           isPrivate: false
           description: ""
           sortKey: -1795124583360
